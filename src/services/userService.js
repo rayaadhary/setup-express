@@ -1,3 +1,5 @@
+const prisma = require("../prisma");
+
 exports.getAll = async () => {
   return await prisma.user.findMany();
 };

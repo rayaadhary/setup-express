@@ -2,12 +2,12 @@ const userService = require("../services/userService");
 const asyncHandler = require("../middleware/asyncHandler");
 
 exports.getAll = asyncHandler(async (req, res) => {
-  const users = userService.getAll();
-  res.json(users);
-});
+  const users = await userService.getAll()
+  res.json(users)
+})
 
 exports.getById = asyncHandler(async (req, res) => {
-  const user = userService.getById(parseInt(req.params.id));
+  const user = await userService.getById(parseInt(req.params.id));
   if (!user) {
     const err = new Error("User not found");
     err.status = 404;
@@ -23,12 +23,12 @@ exports.create = asyncHandler(async (req, res) => {
     err.status = 400;
     throw err;
   }
-  const newUser = userService.create({ name, email });
+  const newUser = await userService.create({ name, email });
   res.status(201).json(newUser);
 });
 
 exports.update = asyncHandler(async (req, res) => {
-  const updated = userService.update(parseInt(req.params.id), req.body);
+  const updated = await userService.update(parseInt(req.params.id), req.body);
   if (!updated) {
     const err = new Error("User not found");
     err.status = 404;
@@ -38,7 +38,7 @@ exports.update = asyncHandler(async (req, res) => {
 });
 
 exports.delete = asyncHandler(async (req, res) => {
-  const deleted = userService.delete(parseInt(req.params.id));
+  const deleted = await userService.delete(parseInt(req.params.id));
   if (!deleted) {
     const err = new Error("User not found");
     err.status = 404;
